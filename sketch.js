@@ -172,7 +172,7 @@ var goldSide = 0;
 var totalSide = 0;
 var totalAn = 0;
 var moneyGoal = 0;
-var stage = -600;
+var stage = 0;
 var colorG = [0,0,0];
 function draw() {
   if(stage<=-600){
