@@ -31,6 +31,14 @@ class Soul{
         if(mouseJustPressed&&hoverDist<=this.radius+35){
             this.sync = true;
             this.sinceGrab=-240;
+            if(stage==0){
+                stage++;
+                for(let i=0; i<10; i++){
+    let ang = random(0,360);
+    let pow = random(2,5);
+   invertParticles[invertParticles.length] = new Particle(this.x,this.y,-cos(ang)*pow,-sin(ang)*pow,21,"square");
+   }
+            }
         }
         if(hoverDist<=100){
             this.hover = (100-hoverDist);
@@ -124,7 +132,7 @@ class Soul{
         s.push();
         s.translate(this.x,this.y);
         let offS = this.offS;
-        let aura = {"normal":[255,255,255,min(140+sin(frameCount)*20+offS*10,230)],"red":[255,120,110,min(180+sin(frameCount)*20+offS*10,230)],"green":[100,255,170,min(170+sin(frameCount)*20+offS*10,230)],"golden":[255,200,100,min(180+sin(frameCount)*20+offS*10,230)]};
+        let aura = {"normal":[255,255,255,min(140+sin(frameCount)*20+offS*10,230)],"red":[255,120,110,min(180+sin(frameCount)*20+offS*10,230)],"green":[100,255,170,min(170+sin(frameCount)*20+offS*10,230)],"golden":[255,185,80,min(180+sin(frameCount)*20+offS*10,230)]};
         s.noStroke();
 /*
         if(dist(this.x,this.y,portal.x,portal.y)<=portal.size/2+this.radius+30){
