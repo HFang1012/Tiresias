@@ -112,8 +112,8 @@ class Soul{
           this.x+=this.xvel/(this.hover/100*10+1);
             this.y+=this.yvel/(this.hover/100*10+1);
         }else{
-            this.x+=this.xvel;
-            this.y+=this.yvel;
+            this.x+=this.xvel*(1+colorG[2]/50);
+            this.y+=this.yvel*(1+colorG[2]/50);
         }
         let targetV = createVector((this.targetData.x-this.x),(this.targetData.y-this.y));
         targetV.normalize();

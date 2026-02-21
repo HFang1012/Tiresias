@@ -67,6 +67,7 @@ var cycleTotal = 60*90;
 var cycleGoals= [5,5,10,13,18,23,33,42,50,60,70,80,90,100,110,120,130,140,150,160,170,180,190,200];
 var cycleTimes= [60*10,15,20,30,30,30,30,30,30,30];
 var cycleAdds = [5,11,12,13,20,10,10,10,10];
+var cycleMods = [[0,0,0],[0,0,0],[0,0,0],[50,0,0],[0,50,0],[0,20,50],[50,40,0],[0,0,0],[50,0,0],[0,50,0],[0,20,50],[50,40,0]]
 var cycle = 0;
 var shownSouls = [];
 var buffer = 5;
@@ -171,7 +172,8 @@ var goldSide = 0;
 var totalSide = 0;
 var totalAn = 0;
 var moneyGoal = 0;
-var stage = 0;
+var stage = -600;
+var colorG = [0,0,0];
 function draw() {
   if(stage<=-600){
     purgeInterval = 5*60;
@@ -185,21 +187,33 @@ function draw() {
   }
   oldPg.clear();
   cycleTime++;
+  for(let i=0; i<3; i++){
+  tints[i]+=(colorG[i]-tints[i])/15;
+  }
+  if(stage<=-600){
+    purgeInterval=60*5-colorG[0]*3;
+  }
   if(cycleTime>=cycleTotal+60*4){
     cycleTime=0;
     cycle++;
     longShake=15;
     cycleTotal = cycleTimes[min(cycle,cycleTimes.length-1)]*60;
      target = cycleGoals[min(cycle,cycleGoals.length-1)];
+     colorG = cycleMods[min(cycle,cycleMods.length-1)]
      //print(shownSouls)
      for(soul of shownSouls){
-  soul.sinceGrab=-120;
+  soul.sinceGrab=-50;
 }
   }
   pg.clear();
   invertCast.clear();
   whiteSide = souls.reduce((a,b) => (b.type=="normal") ? a+1 : a, 0);
-greenSide = souls.reduce((a,b) => (b.type=="green") ? a+3 : a, 0);
+  if(stage<=-600){
+    greenSide = souls.reduce((a,b) => (b.type=="green") ? floor(a+colorG[1]/20) : a, 0);
+  }else{
+    greenSide = souls.reduce((a,b) => (b.type=="green") ? a+3 : a, 0);
+  }
+
 goldSide = floor(souls.reduce((a,b) => (b.type=="golden") ? a+0.1 : a, 1)*10)/10;
 redSide = floor(souls.reduce((a,b) => (b.type=="red") ? a+0.1 : a, 1)*10)/10;
 totalSide = floor((whiteSide+greenSide)*goldSide/redSide*10)/10
@@ -255,7 +269,7 @@ if(blocks[i]!=block){
       kbV.mult(min((1700-sDist)/50,13));
       soul.xvel-=kbV.x;
       soul.yvel-=kbV.y;
-      soul.sinceGrab=-190;
+      soul.sinceGrab=-30;
       }
     }
     for(let i=0; i<40; i++){
